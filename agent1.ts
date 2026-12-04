@@ -15,15 +15,34 @@ const getWeather = tool( (input) =>{
 
     }
 );
+
+const getTime = tool((input) => {
+
+    return `The current time in ${input.city} is ${new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" })}`; 
+},
+{ name : "get_time",
+  description : "get the current time for a given city",
+  schema : z.object({
+    city : z.string()
+  }
+
+  )
+}
+
+);
+
 const agent = createAgent(
     {model : "ollama:llama3.1",
-     tools : [getWeather]   
+     tools : [getWeather, getTime]   
     }
 );
 
 const response = await agent.invoke({
 //messages : [{role : "user", content : "what is the sum of 2+2"}]
-messages : [{role : "user" , content : "What is the weather in newyork"}]
+//messages : [{role : "user" , content : "What is the weather in New York?"}],
+//messages : [{role : "user" , content : "What is the current time in New York?"}]
+messages : [{role : "user" , content : "What is the weather and current time in New York?"}]
+
 });
 
 //console.log(response);
